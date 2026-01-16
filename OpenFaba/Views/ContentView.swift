@@ -38,16 +38,45 @@ struct MainTabView: View {
 
 struct SettingsView: View {
     @EnvironmentObject var authService: AuthService
+    @State private var showFolderPicker = false
+    @State private var fabaFolderName: String? = nil
+
+    private let bookmarkService = FolderBookmarkService.shared
 
     var body: some View {
         NavigationStack {
             List {
-                Section {
+                Section("Account") {
                     HStack {
-                        Text("Account")
+                        Text("Email")
                         Spacer()
                         Text(authService.userEmail ?? "")
                             .foregroundStyle(.secondary)
+                    }
+                }
+
+                Section("Dispositivo FABA") {
+                    HStack {
+                        Text("Cartella")
+                        Spacer()
+                        if let name = fabaFolderName {
+                            Text(name)
+                                .foregroundStyle(.secondary)
+                        } else {
+                            Text("Non configurata")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+
+                    Button("Cambia cartella FABA") {
+                        showFolderPicker = true
+                    }
+
+                    if bookmarkService.hasSavedFolder {
+                        Button("Rimuovi configurazione", role: .destructive) {
+                            bookmarkService.clearSavedFolder()
+                            fabaFolderName = nil
+                        }
                     }
                 }
 
@@ -58,6 +87,26 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Impostazioni")
+            .onAppear {
+                updateFolderName()
+            }
+            .sheet(isPresented: $showFolderPicker) {
+                FolderPicker { url in
+                    _ = bookmarkService.saveFabaFolder(url)
+                    updateFolderName()
+                    showFolderPicker = false
+                } onCancel: {
+                    showFolderPicker = false
+                }
+            }
+        }
+    }
+
+    private func updateFolderName() {
+        if let url = bookmarkService.restoreFabaFolder() {
+            fabaFolderName = url.lastPathComponent
+        } else {
+            fabaFolderName = nil
         }
     }
 }

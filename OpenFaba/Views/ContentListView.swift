@@ -8,9 +8,11 @@ struct ContentListView: View {
     @State private var audioGroups: [AudioGroup] = []
     @State private var isLoading = true
     @State private var error: String?
-    @State private var selectedCharacter: FabaCharacter?
     @State private var showFolderPicker = false
     @State private var showSyncProgress = false
+    @State private var pendingSync: (FabaCharacter, [Track])? = nil
+
+    private let bookmarkService = FolderBookmarkService.shared
 
     var body: some View {
         NavigationStack {
@@ -39,8 +41,7 @@ struct ContentListView: View {
                             character: character,
                             trackCount: trackCount(for: character)
                         ) {
-                            selectedCharacter = character
-                            showFolderPicker = true
+                            startSync(for: character)
                         }
                     }
                 }
@@ -52,12 +53,14 @@ struct ContentListView: View {
             .task {
                 await loadContent()
             }
-            .fileImporter(
-                isPresented: $showFolderPicker,
-                allowedContentTypes: [.folder],
-                allowsMultipleSelection: false
-            ) { result in
-                handleFolderSelection(result)
+            .sheet(isPresented: $showFolderPicker) {
+                FolderPicker { url in
+                    handleFolderSelection(url)
+                    showFolderPicker = false
+                } onCancel: {
+                    showFolderPicker = false
+                    pendingSync = nil
+                }
             }
             .sheet(isPresented: $showSyncProgress) {
                 if let syncService = syncService {
@@ -66,6 +69,19 @@ struct ContentListView: View {
                         syncService.reset()
                     }
                 }
+            }
+            .alert("Seleziona cartella FABA", isPresented: .init(
+                get: { pendingSync != nil && !bookmarkService.hasSavedFolder && !showFolderPicker },
+                set: { if !$0 { pendingSync = nil } }
+            )) {
+                Button("Seleziona") {
+                    showFolderPicker = true
+                }
+                Button("Annulla", role: .cancel) {
+                    pendingSync = nil
+                }
+            } message: {
+                Text("Collega il FABA via USB e seleziona la sua cartella principale (es. FABA-BOX). Lo dovrai fare solo una volta.")
             }
         }
     }
@@ -76,7 +92,6 @@ struct ContentListView: View {
 
         let apiService = FabaAPIService(authService: authService)
 
-        // Initialize sync service if needed
         if syncService == nil {
             syncService = SyncService(apiService: apiService)
         }
@@ -100,30 +115,63 @@ struct ContentListView: View {
             .chapters?.count ?? 0
     }
 
-    private func handleFolderSelection(_ result: Result<[URL], Error>) {
-        switch result {
-        case .success(let urls):
-            guard let folderURL = urls.first,
-                  let character = selectedCharacter else { return }
-
-            // Get tracks for this character
-            guard let audioGroup = audioGroups.first(where: { $0.characterDir == character.normalizedDir }),
-                  let tracks = audioGroup.chapters else {
-                error = "Nessuna traccia trovata per questo contenuto"
-                return
-            }
-
-            showSyncProgress = true
-
-            Task {
-                await syncService?.syncCharacter(character, tracks: tracks, to: folderURL)
-            }
-
-        case .failure(let error):
-            self.error = error.localizedDescription
+    private func startSync(for character: FabaCharacter) {
+        // Get tracks for this character
+        guard let audioGroup = audioGroups.first(where: { $0.characterDir == character.normalizedDir }),
+              let tracks = audioGroup.chapters else {
+            error = "Nessuna traccia trovata per questo contenuto"
+            return
         }
 
-        selectedCharacter = nil
+        // Check if we have a saved FABA folder
+        if let fabaRoot = bookmarkService.restoreFabaFolder() {
+            // We have a saved folder, use it directly
+            performSync(character: character, tracks: tracks, fabaRoot: fabaRoot)
+        } else {
+            // Need to ask user to select folder
+            pendingSync = (character, tracks)
+        }
+    }
+
+    private func handleFolderSelection(_ folderURL: URL) {
+        // Save the folder for future use
+        _ = bookmarkService.saveFabaFolder(folderURL)
+
+        // If we have a pending sync, execute it
+        if let (character, tracks) = pendingSync {
+            performSync(character: character, tracks: tracks, fabaRoot: folderURL)
+        }
+
+        pendingSync = nil
+    }
+
+    private func performSync(character: FabaCharacter, tracks: [Track], fabaRoot: URL) {
+        // Get or create MKI01 folder
+        guard fabaRoot.startAccessingSecurityScopedResource() else {
+            error = "Impossibile accedere alla cartella FABA"
+            return
+        }
+
+        let mki01 = fabaRoot.appendingPathComponent("MKI01")
+
+        // Create MKI01 if it doesn't exist
+        if !FileManager.default.fileExists(atPath: mki01.path) {
+            do {
+                try FileManager.default.createDirectory(at: mki01, withIntermediateDirectories: true)
+            } catch {
+                fabaRoot.stopAccessingSecurityScopedResource()
+                self.error = "Impossibile creare la cartella MKI01"
+                return
+            }
+        }
+
+        fabaRoot.stopAccessingSecurityScopedResource()
+
+        showSyncProgress = true
+
+        Task {
+            await syncService?.syncCharacter(character, tracks: tracks, to: mki01, rootURL: fabaRoot)
+        }
     }
 }
 

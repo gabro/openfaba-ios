@@ -24,7 +24,8 @@ class SyncService: ObservableObject {
     func syncCharacter(
         _ character: FabaCharacter,
         tracks: [Track],
-        to folderURL: URL
+        to mki01URL: URL,
+        rootURL: URL
     ) async {
         let validTracks = tracks.filter { $0.audioUrl != nil }
         let total = validTracks.count
@@ -38,15 +39,15 @@ class SyncService: ObservableObject {
         currentStep = .preparingFolder
         progress = 0
 
-        let characterFolder = folderURL.appendingPathComponent(character.normalizedDir)
+        let characterFolder = mki01URL.appendingPathComponent(character.normalizedDir)
 
         do {
-            // Ensure we have access
-            guard folderURL.startAccessingSecurityScopedResource() else {
-                currentStep = .error("Impossibile accedere alla cartella")
+            // Ensure we have access to the root folder
+            guard rootURL.startAccessingSecurityScopedResource() else {
+                currentStep = .error("Impossibile accedere alla cartella FABA")
                 return
             }
-            defer { folderURL.stopAccessingSecurityScopedResource() }
+            defer { rootURL.stopAccessingSecurityScopedResource() }
 
             // Create character folder if needed
             if !FileManager.default.fileExists(atPath: characterFolder.path) {
@@ -89,8 +90,8 @@ class SyncService: ObservableObject {
                 // Write
                 currentStep = .writing(current: currentNum, total: total, filename: filename)
 
-                // Access the security scoped resource again for writing
-                guard folderURL.startAccessingSecurityScopedResource() else {
+                // Access the security scoped resource for writing
+                guard rootURL.startAccessingSecurityScopedResource() else {
                     failed += 1
                     continue
                 }
@@ -101,7 +102,7 @@ class SyncService: ObservableObject {
                 }
                 try FileManager.default.moveItem(at: tempURL, to: fileURL)
 
-                folderURL.stopAccessingSecurityScopedResource()
+                rootURL.stopAccessingSecurityScopedResource()
 
                 successful += 1
                 progress = Double(currentNum) / Double(total)

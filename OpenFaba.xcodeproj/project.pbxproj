@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 63;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -12,25 +12,29 @@
 		4751D67DE6CD4D0D770C3626 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90B4058248A7237519F128C3 /* LoginView.swift */; };
 		54337D22B9B8363E13496B98 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABFC76DC720594F095703592 /* AuthService.swift */; };
 		6AC7035BFB2F0954F3C7CAFD /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27EEBE25FF739B4F41040688 /* ContentView.swift */; };
+		7A1C054E152CDD365CB89267 /* FolderBookmarkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5CE70309990DD59176BEDA6 /* FolderBookmarkService.swift */; };
 		A4210F0DC45E0DD00F5E34BE /* QRScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A6E2AB25DFCD1CF42C069E /* QRScannerView.swift */; };
 		A94809126A77004BA6CB360E /* ContentListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C93ACBCE68E17596C08D4C2A /* ContentListView.swift */; };
 		C99E6086E833D913A417D3BD /* FabaAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D84C8DB29A5B7EBCAAF76ACA /* FabaAPIService.swift */; };
 		D556CAA310A9C2BE492ABF48 /* OpenFabaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7CCC52383E6E984C5CE4A6D /* OpenFabaApp.swift */; };
+		DC3696D2631A4B82EC4F80A7 /* FolderPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89525DF689E090FB35428760 /* FolderPicker.swift */; };
 		F69DA327240EF59B214517B1 /* Character.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53510D6D9573C86B3D88AC07 /* Character.swift */; };
 		F86F6EBC081ECDC4E904F87B /* Track.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7978C51619FC4C6B2CD3BB32 /* Track.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		08F62897C172C04B78523A8D /* OpenFaba.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpenFaba.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		08F62897C172C04B78523A8D /* OpenFaba.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = OpenFaba.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		27EEBE25FF739B4F41040688 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		53510D6D9573C86B3D88AC07 /* Character.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Character.swift; sourceTree = "<group>"; };
 		55A6E2AB25DFCD1CF42C069E /* QRScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScannerView.swift; sourceTree = "<group>"; };
 		7964AC517B5AED59A56C9F9D /* SyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncService.swift; sourceTree = "<group>"; };
 		7978C51619FC4C6B2CD3BB32 /* Track.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Track.swift; sourceTree = "<group>"; };
+		89525DF689E090FB35428760 /* FolderPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderPicker.swift; sourceTree = "<group>"; };
 		90B4058248A7237519F128C3 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		ABFC76DC720594F095703592 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
 		B7CCC52383E6E984C5CE4A6D /* OpenFabaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenFabaApp.swift; sourceTree = "<group>"; };
 		C93ACBCE68E17596C08D4C2A /* ContentListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentListView.swift; sourceTree = "<group>"; };
+		D5CE70309990DD59176BEDA6 /* FolderBookmarkService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderBookmarkService.swift; sourceTree = "<group>"; };
 		D84C8DB29A5B7EBCAAF76ACA /* FabaAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FabaAPIService.swift; sourceTree = "<group>"; };
 		F594B82187E1EEACC6CF12AB /* SyncProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncProgressView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -41,6 +45,7 @@
 			children = (
 				C93ACBCE68E17596C08D4C2A /* ContentListView.swift */,
 				27EEBE25FF739B4F41040688 /* ContentView.swift */,
+				89525DF689E090FB35428760 /* FolderPicker.swift */,
 				90B4058248A7237519F128C3 /* LoginView.swift */,
 				55A6E2AB25DFCD1CF42C069E /* QRScannerView.swift */,
 				F594B82187E1EEACC6CF12AB /* SyncProgressView.swift */,
@@ -61,6 +66,7 @@
 			children = (
 				ABFC76DC720594F095703592 /* AuthService.swift */,
 				D84C8DB29A5B7EBCAAF76ACA /* FabaAPIService.swift */,
+				D5CE70309990DD59176BEDA6 /* FolderBookmarkService.swift */,
 				7964AC517B5AED59A56C9F9D /* SyncService.swift */,
 			);
 			path = Services;
@@ -130,6 +136,11 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1620;
+				TargetAttributes = {
+					6235E5D4FEE3BB8385ED40FA = {
+						DevelopmentTeam = "";
+					};
+				};
 			};
 			buildConfigurationList = 54E1E7DBDA720D617B9D52C8 /* Build configuration list for PBXProject "OpenFaba" */;
 			compatibilityVersion = "Xcode 14.0";
@@ -141,6 +152,7 @@
 			);
 			mainGroup = 0FF0D067A8152142171D94E1;
 			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -159,6 +171,8 @@
 				A94809126A77004BA6CB360E /* ContentListView.swift in Sources */,
 				6AC7035BFB2F0954F3C7CAFD /* ContentView.swift in Sources */,
 				C99E6086E833D913A417D3BD /* FabaAPIService.swift in Sources */,
+				7A1C054E152CDD365CB89267 /* FolderBookmarkService.swift in Sources */,
+				DC3696D2631A4B82EC4F80A7 /* FolderPicker.swift in Sources */,
 				4751D67DE6CD4D0D770C3626 /* LoginView.swift in Sources */,
 				D556CAA310A9C2BE492ABF48 /* OpenFabaApp.swift in Sources */,
 				A4210F0DC45E0DD00F5E34BE /* QRScannerView.swift in Sources */,
@@ -176,7 +190,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = ZN5N2B7RQ4;
+				DEVELOPMENT_TEAM = "";
 				INFOPLIST_FILE = OpenFaba/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -316,7 +330,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = ZN5N2B7RQ4;
+				DEVELOPMENT_TEAM = "";
 				INFOPLIST_FILE = OpenFaba/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
