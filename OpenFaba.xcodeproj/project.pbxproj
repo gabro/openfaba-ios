@@ -1,0 +1,355 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 63;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2B0CEBFFBBE59B0C580B6DEF /* SyncProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F594B82187E1EEACC6CF12AB /* SyncProgressView.swift */; };
+		32244B47604B66F8EA1BC001 /* SyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7964AC517B5AED59A56C9F9D /* SyncService.swift */; };
+		4751D67DE6CD4D0D770C3626 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90B4058248A7237519F128C3 /* LoginView.swift */; };
+		54337D22B9B8363E13496B98 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABFC76DC720594F095703592 /* AuthService.swift */; };
+		6AC7035BFB2F0954F3C7CAFD /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27EEBE25FF739B4F41040688 /* ContentView.swift */; };
+		A4210F0DC45E0DD00F5E34BE /* QRScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A6E2AB25DFCD1CF42C069E /* QRScannerView.swift */; };
+		A94809126A77004BA6CB360E /* ContentListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C93ACBCE68E17596C08D4C2A /* ContentListView.swift */; };
+		C99E6086E833D913A417D3BD /* FabaAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D84C8DB29A5B7EBCAAF76ACA /* FabaAPIService.swift */; };
+		D556CAA310A9C2BE492ABF48 /* OpenFabaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7CCC52383E6E984C5CE4A6D /* OpenFabaApp.swift */; };
+		F69DA327240EF59B214517B1 /* Character.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53510D6D9573C86B3D88AC07 /* Character.swift */; };
+		F86F6EBC081ECDC4E904F87B /* Track.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7978C51619FC4C6B2CD3BB32 /* Track.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		08F62897C172C04B78523A8D /* OpenFaba.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpenFaba.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		27EEBE25FF739B4F41040688 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		53510D6D9573C86B3D88AC07 /* Character.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Character.swift; sourceTree = "<group>"; };
+		55A6E2AB25DFCD1CF42C069E /* QRScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScannerView.swift; sourceTree = "<group>"; };
+		7964AC517B5AED59A56C9F9D /* SyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncService.swift; sourceTree = "<group>"; };
+		7978C51619FC4C6B2CD3BB32 /* Track.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Track.swift; sourceTree = "<group>"; };
+		90B4058248A7237519F128C3 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		ABFC76DC720594F095703592 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		B7CCC52383E6E984C5CE4A6D /* OpenFabaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenFabaApp.swift; sourceTree = "<group>"; };
+		C93ACBCE68E17596C08D4C2A /* ContentListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentListView.swift; sourceTree = "<group>"; };
+		D84C8DB29A5B7EBCAAF76ACA /* FabaAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FabaAPIService.swift; sourceTree = "<group>"; };
+		F594B82187E1EEACC6CF12AB /* SyncProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncProgressView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0F33848E32CEC4ACD7784FA4 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				C93ACBCE68E17596C08D4C2A /* ContentListView.swift */,
+				27EEBE25FF739B4F41040688 /* ContentView.swift */,
+				90B4058248A7237519F128C3 /* LoginView.swift */,
+				55A6E2AB25DFCD1CF42C069E /* QRScannerView.swift */,
+				F594B82187E1EEACC6CF12AB /* SyncProgressView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		0FF0D067A8152142171D94E1 = {
+			isa = PBXGroup;
+			children = (
+				646B19149CC064144EF2B5E2 /* OpenFaba */,
+				789BC4CBA207F7772C7FA73D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		18A6863790C1613FC1FD02E2 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				ABFC76DC720594F095703592 /* AuthService.swift */,
+				D84C8DB29A5B7EBCAAF76ACA /* FabaAPIService.swift */,
+				7964AC517B5AED59A56C9F9D /* SyncService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		646B19149CC064144EF2B5E2 /* OpenFaba */ = {
+			isa = PBXGroup;
+			children = (
+				8D9C61C6EA54A6B640277469 /* App */,
+				A483678E1B463249EEE623A0 /* Models */,
+				18A6863790C1613FC1FD02E2 /* Services */,
+				0F33848E32CEC4ACD7784FA4 /* Views */,
+			);
+			path = OpenFaba;
+			sourceTree = "<group>";
+		};
+		789BC4CBA207F7772C7FA73D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				08F62897C172C04B78523A8D /* OpenFaba.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8D9C61C6EA54A6B640277469 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B7CCC52383E6E984C5CE4A6D /* OpenFabaApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A483678E1B463249EEE623A0 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				53510D6D9573C86B3D88AC07 /* Character.swift */,
+				7978C51619FC4C6B2CD3BB32 /* Track.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6235E5D4FEE3BB8385ED40FA /* OpenFaba */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A96FFB00DADF1F8FA0A1552C /* Build configuration list for PBXNativeTarget "OpenFaba" */;
+			buildPhases = (
+				F5ED2E2D3AB72A8E69BFF098 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OpenFaba;
+			packageProductDependencies = (
+			);
+			productName = OpenFaba;
+			productReference = 08F62897C172C04B78523A8D /* OpenFaba.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1AE5D5FD5818BB6CB8C61932 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1620;
+			};
+			buildConfigurationList = 54E1E7DBDA720D617B9D52C8 /* Build configuration list for PBXProject "OpenFaba" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 0FF0D067A8152142171D94E1;
+			minimizedProjectReferenceProxies = 1;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6235E5D4FEE3BB8385ED40FA /* OpenFaba */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F5ED2E2D3AB72A8E69BFF098 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				54337D22B9B8363E13496B98 /* AuthService.swift in Sources */,
+				F69DA327240EF59B214517B1 /* Character.swift in Sources */,
+				A94809126A77004BA6CB360E /* ContentListView.swift in Sources */,
+				6AC7035BFB2F0954F3C7CAFD /* ContentView.swift in Sources */,
+				C99E6086E833D913A417D3BD /* FabaAPIService.swift in Sources */,
+				4751D67DE6CD4D0D770C3626 /* LoginView.swift in Sources */,
+				D556CAA310A9C2BE492ABF48 /* OpenFabaApp.swift in Sources */,
+				A4210F0DC45E0DD00F5E34BE /* QRScannerView.swift in Sources */,
+				2B0CEBFFBBE59B0C580B6DEF /* SyncProgressView.swift in Sources */,
+				32244B47604B66F8EA1BC001 /* SyncService.swift in Sources */,
+				F86F6EBC081ECDC4E904F87B /* Track.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		17B674A92F9659E410ED5BC5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = ZN5N2B7RQ4;
+				INFOPLIST_FILE = OpenFaba/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gabro.openfaba;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		6081FA5CE19606BC21A55E09 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		74CC8DF64FA48D34416E2E99 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		DB74DB00765C2AB6221D45E0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = ZN5N2B7RQ4;
+				INFOPLIST_FILE = OpenFaba/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gabro.openfaba;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		54E1E7DBDA720D617B9D52C8 /* Build configuration list for PBXProject "OpenFaba" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				74CC8DF64FA48D34416E2E99 /* Debug */,
+				6081FA5CE19606BC21A55E09 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A96FFB00DADF1F8FA0A1552C /* Build configuration list for PBXNativeTarget "OpenFaba" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DB74DB00765C2AB6221D45E0 /* Debug */,
+				17B674A92F9659E410ED5BC5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1AE5D5FD5818BB6CB8C61932 /* Project object */;
+}
